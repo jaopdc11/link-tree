@@ -25,36 +25,42 @@ export default function Home({ onNavigateProjects }: { onNavigateProjects: () =>
   const links = [
     {
       label: t('links.portfolio'),
+      evento: 'portfolio',
       icon: <User size={17} />,
       color: '#a78bfa',
       href: 'https://jaopd.dev',
     },
     {
       label: t('links.projects'),
+      evento: 'projetos',
       icon: <Folder size={17} />,
       color: '#fb923c',
       isProjects: true,
     },
     {
       label: t('links.lessons'),
+      evento: 'aulas',
       icon: <GraduationCap size={17} />,
       color: '#34d399',
       href: 'https://aulas.jaopd.dev',
     },
     {
       label: t('links.resume'),
+      evento: 'curriculo',
       icon: <FileText size={17} />,
       color: '#f87171',
       href: isPT ? 'https://jaopd.dev/cv-pt.pdf' : 'https://jaopd.dev/cv-en.pdf',
     },
     {
       label: t('links.whatsapp'),
+      evento: 'whatsapp',
       icon: <MessageCircle size={17} />,
       color: '#4ade80',
       href: 'https://api.whatsapp.com/send/?phone=5547999783190&text=Ol%C3%A1+Jo%C3%A3o+Pedro%2C+visitei+seu+Linktree+e+gostaria+de+conversar+sobre+oportunidades+ou+projetos.&type=phone_number&app_absent=0',
     },
     {
       label: t('links.email'),
+      evento: 'email',
       icon: <Mail size={17} />,
       color: '#facc15',
       href: 'mailto:servicecontact.joao@gmail.com',
@@ -123,14 +129,14 @@ export default function Home({ onNavigateProjects }: { onNavigateProjects: () =>
 
             if (link.isProjects) {
               return (
-                <button key={link.label} className="card" style={cardStyle} onClick={onNavigateProjects}>
+                <button key={link.label} data-analytics={link.evento} className="card" style={cardStyle} onClick={onNavigateProjects}>
                   {inner}
                 </button>
               )
             }
 
             return (
-              <a key={link.label} href={link.href} className="card" style={cardStyle} target="_blank" rel="noopener noreferrer">
+              <a key={link.label} href={link.href} data-analytics={link.evento} className="card" style={cardStyle} target="_blank" rel="noopener noreferrer">
                 {inner}
               </a>
             )
@@ -144,6 +150,7 @@ export default function Home({ onNavigateProjects }: { onNavigateProjects: () =>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
             <a
               href="https://github.com/jaopdc11"
+              data-analytics="github"
               target="_blank"
               rel="noopener noreferrer"
               className="card-social"
@@ -154,6 +161,7 @@ export default function Home({ onNavigateProjects }: { onNavigateProjects: () =>
             </a>
             <a
               href="https://www.linkedin.com/in/joaopedrodevcs/"
+              data-analytics="linkedin"
               target="_blank"
               rel="noopener noreferrer"
               className="card-social"
