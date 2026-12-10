@@ -1,4 +1,4 @@
-import { User, Folder, GraduationCap, FileText, MessageCircle, Mail, ChevronRight } from 'lucide-react'
+import { User, Folder, FileText, MessageCircle, Mail, ChevronRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import LanguageSwitcher from '../components/LanguageSwitcher'
 
@@ -36,13 +36,6 @@ export default function Home({ onNavigateProjects }: { onNavigateProjects: () =>
       icon: <Folder size={17} />,
       color: '#fb923c',
       isProjects: true,
-    },
-    {
-      label: t('links.lessons'),
-      evento: 'aulas',
-      icon: <GraduationCap size={17} />,
-      color: '#34d399',
-      href: 'https://aulas.jaopd.dev',
     },
     {
       label: t('links.resume'),
